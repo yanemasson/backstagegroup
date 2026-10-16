@@ -5,6 +5,7 @@ import {InformationItem} from "./information_item.ts";
 export interface Event {
     title: string,
     poster?: string,
+    poster_mobile?: string,
     city: string,
     location: string,
     locationPhotos: string[],

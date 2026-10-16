@@ -154,6 +154,7 @@ class DrupalParser {
         return {
             title: attributes.title || '',
             poster: this.getRelatedFileUrl(relationships, 'field_poster', index),
+            poster_mobile: this.getRelatedFileUrl(relationships, 'field_poster_mobile', index),
             video: this.getRelatedFileUrl(relationships, 'field_video', index),
             date: attributes.field_date || '',
             city: attributes.field_city || '',
@@ -221,7 +222,7 @@ export interface EventsQuery {
 
 export class DrupalAPI {
     private static readonly FILE_FIELDS = 'fields[file--file]=uri,url,filename';
-    private static readonly EVENT_INCLUDES = 'include=field_poster,field_video';
+    private static readonly EVENT_INCLUDES = 'include=field_poster,field_poster_mobile,field_video';
 
     private static request<T>(resource: string, params: string[] = []): Promise<T> {
         const query = params.filter(Boolean).join('&');
@@ -325,7 +326,7 @@ export class DrupalAPI {
         try {
             const data = await this.request<DrupalResponse>('/node/concert', [
                 `filter[field_event_id]=${eventId}`,
-                'include=field_poster,field_video,field_artists_group_photo,field_location_photos,field_tracklist_new,field_information,field_information.field_photo,field_artists,field_artists.field_photo',
+                'include=field_poster,field_poster_mobile,field_video,field_artists_group_photo,field_location_photos,field_tracklist_new,field_information,field_information.field_photo,field_artists,field_artists.field_photo',
                 this.FILE_FIELDS,
             ]);
 

@@ -4,6 +4,7 @@ import {getDate} from "../../../utils/getDate.ts";
 import StatusBar from "../../../components/StatusBar.tsx";
 import Button, {ButtonSize, ButtonVariant} from "../../../components/Buttons/Button.tsx";
 import TicketButtonWrapper from "../../../components/Buttons/TicketButtonWrapper.tsx";
+import {useMediaBreakpoint} from "../../../hooks/useMediaBreakpoint.ts";
 
 interface EventCardSlideProps {
     event: Event,
@@ -15,11 +16,14 @@ interface EventCardSlideProps {
 const EventCardSlide = ({event, activeIndex, progress, handleBarClick}: EventCardSlideProps) => {
     const datetime = getDate(event.date)
     const arr = [0, 1, 2]
+    const xl = useMediaBreakpoint('xl')
 
     return (
         <div className='relative w-full h-full'>
             <div
-                style={{ backgroundImage: `url(${event.poster})` }}
+                style={{ backgroundImage:
+                        `url(${xl ? event.poster : (event.poster_mobile ? event.poster_mobile : event.poster)})`
+            }}
                 className='absolute inset-0 bg-cover bg-center'
             >
                 <div
