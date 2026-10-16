@@ -1,20 +1,17 @@
 import Text, {TextVariant} from "../../components/Text.tsx";
-import { getSEOData } from '../../data/seoData';
 import { SEO } from '../../components/SEO';
-import SEOContent from '../../components/SEOContent';
 import Anchor from "../../components/Anchor.tsx";
 import Button, {ButtonVariant} from "../../components/Buttons/Button.tsx";
 import {Link} from "react-router";
 
 const RefundPage = () => {
-    const seoInfo = getSEOData('krasnoyarsk', 'refund');
-
     return (
         <>
             <SEO
-                title={seoInfo.title}
-                description={seoInfo.description}
-                keywords={seoInfo.keywords}
+                title="Возврат билетов на концерт за мероприятия в Красноярске на сайте BACKSTAGE GROUP"
+                description={"Правила и сроки возврата билетов при переносе или отмене концерта в Красноярске. " +
+                    "Как оформить возврат билета онлайн по закону узнать на сайте BACKSTAGE GROUP"}
+                keywords="возврат, билет, деньги, электронный, правило, срок, онлайн, концерт, мероприятие, закон, отмена, перенос, оформить"
             />
             <div className='flex flex-col w-[90vw] xl:w-[1152px] items-start gap-10 mt-[76px]'>
                 <div className=' flex flex-col items-start justify-center gap-5 pt-20 px-5 xl:px-0'>
@@ -69,7 +66,6 @@ const RefundPage = () => {
                         <br/>Служба поддержки работает с 7:00 до 23:00 (МСК)
                     </Text>
                 </div>
-                <SEOContent city="krasnoyarsk" pageType="refund" />
                 <div className='flex items-center gap-5 '>
                     <div className='flex self-center xl:self-start '>
                         <Link to='/'>

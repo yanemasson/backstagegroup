@@ -58,7 +58,6 @@ const Footer = () => {
                             <Text  variant={TextVariant.Subtitle_M}>Контакты для связи</Text>
                             <Text className='text-text-tertiary' variant={TextVariant.Body_S}>info@backstagegroup.ru</Text>
                             <Text className='text-text-tertiary' variant={TextVariant.Body_S}>+7 999 440-02-49</Text>
-                            <Text className='text-text-tertiary' variant={TextVariant.Body_S}>+7 923 215-76-34</Text>
                         </div>
                         <div className='flex flex-col gap-3'>
                             <Text variant={TextVariant.Subtitle_M}>Мы в соцсетях</Text>

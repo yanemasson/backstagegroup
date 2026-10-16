@@ -18,16 +18,6 @@ const PrivacyPage = lazy(() => import('../pages/PrivacyPage/PrivacyPage'));
 
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage/NotFoundPage'));
 
-// SEO-страницы для Красноярска
-const MonthPage = lazy(() => import('../pages/MonthPage/MonthPage'));
-
-// SEO-страницы для Новосибирска
-const NovosibirskMainPage = lazy(() => import('../pages/Novosibirsk/NovosibirskMainPage'));
-const NovosibirskMonthPage = lazy(() => import('../pages/Novosibirsk/NovosibirskMonthPage'));
-const NovosibirskRefundPage = lazy(() => import('../pages/Novosibirsk/NovosibirskRefundPage'));
-
-const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december' ];
-
 const AppRoutes = () => {
     return (
         <Suspense fallback={<LoadingSpinner />}>
@@ -35,6 +25,7 @@ const AppRoutes = () => {
                 <Route index element={<MainPage/>}/>
 
                 <Route path={'events'} element={<EventsPage/>} />
+                <Route path={'events/:id'} element={<EventPage/>} />
 
                 <Route path={'programs'} element={<MainPage/>} />
                 <Route path={'programs/:id'} element={<ProgramPage/>}/>
@@ -49,17 +40,6 @@ const AppRoutes = () => {
                 <Route path={'privacy_policy'} element={<PrivacyPage/>} />
                 <Route path={'refund'} element={<RefundPage/>} />
 
-                {/* SEO-страницы: Красноярск */}
-                {months.map(item => (
-                    <Route key={item} path={item} element={<MonthPage month={item} />} />
-                ))}
-
-                {/* SEO-страницы: Новосибирск */}
-                <Route path='nsk' element={<NovosibirskMainPage />} />
-                {months.map(item => (
-                    <Route key={'nsk/' + item} path={'nsk/' + item} element={<NovosibirskMonthPage month={item} />} />
-                ))}
-                <Route path='nsk/refund' element={<NovosibirskRefundPage />} />
                 <Route path={'*'} element={<NotFoundPage />} />
             </Routes>
         </Suspense>
