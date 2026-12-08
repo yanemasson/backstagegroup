@@ -1,20 +1,16 @@
 import {useEffect, useMemo, useState} from "react";
 import {useMediaBreakpoint} from "../../hooks/useMediaBreakpoint.ts";
 import {DrupalAPI} from "../../api/drupal.ts";
-import DownIcon from '../../assets/icons/arrows/ic_down.svg?react'
 import LoadingSpinner from "../../components/LoadingSpinner.tsx";
 import Text, {TextVariant} from "../../components/Text.tsx";
 import EventCardDesktop from "../../components/EventCard/EventCardDesktop.tsx";
 import EventCardMobile from "../../components/EventCard/EventCardMobile.tsx";
 import createSlug from "../../utils/createSlug.ts";
-import {useCity} from "../../hooks/geolocation/useCity.ts";
 import {Event} from "../../types/events/event.ts";
-import IconButton, {IconButtonSize, IconButtonVariant} from "../../components/Buttons/IconButton.tsx";
 import CitySearchModal from "../../components/CitySearchModal.tsx";
 import Breadcrumbs from "../../components/Breadcrumbs.tsx";
 import Tab, { TabButtonSize } from "../../components/Tab.tsx";
 import {useHideOnScroll} from "../../hooks/useHideOnScroll.ts";
-import {useBodyScrollLock} from "../../hooks/useBodyScrollLock.ts";
 
 const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
     'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -25,7 +21,6 @@ const monthKey = (year: number, monthIndex: number) => `${year}-${monthIndex}`;
 
 const EventsPage = () => {
 
-    const {selectedCity} = useCity();
     const [citySearchModalIsOpen, setCitySearchModalIsOpen] = useState(false)
 
     const headerIsVisible = useHideOnScroll(false);
@@ -85,12 +80,7 @@ const EventsPage = () => {
         const fetchEvents = async () => {
             try {
                 setLoading(true);
-                let eventsList
-                if(selectedCity) {
-                    eventsList = await DrupalAPI.getEventsByCity(selectedCity);
-                } else {
-                    eventsList = await DrupalAPI.getEventsByCity('Все города');
-                }
+                const eventsList = await DrupalAPI.getEventsByCity('Все города');
                 setEvents(eventsList)
             } catch (err) {
                 setError(err instanceof Error ? err.message : 'Unknown error');
@@ -99,10 +89,8 @@ const EventsPage = () => {
             }
         };
         fetchEvents();
-    }, [selectedCity]);
+    }, []);
 
-    useBodyScrollLock(citySearchModalIsOpen);
-    
     if(loading) { return <LoadingSpinner/> }
     if(error) { return <>{error}</> }
 
@@ -114,13 +102,7 @@ const EventsPage = () => {
                     <Breadcrumbs isLast={true}>Афиша</Breadcrumbs>
                 </div>
                 <div className='flex gap-2 '>
-                    {selectedCity === "Все города"
-                        ? <Text variant={TextVariant.H2}>АФИША ВО ВСЕХ ГОРОДАХ</Text>
-                        : <Text variant={TextVariant.H2}>АФИША {selectedCity?.toUpperCase()}</Text>
-                    }
-                    <IconButton onClick={() => setCitySearchModalIsOpen(true)} variant={IconButtonVariant.NoFilledSecondary} size={IconButtonSize.small}>
-                        <DownIcon />
-                    </IconButton>
+                    <Text variant={TextVariant.H2}>НАША АФИША</Text>
                 </div>
             </div>
 
