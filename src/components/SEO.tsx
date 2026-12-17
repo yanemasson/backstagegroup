@@ -10,7 +10,14 @@ interface SEOProps {
     url?: string;
 }
 
-export const SEO = ({title, description, keywords, image = '/src/assets/logo.svg', url = 'https://backstagegroup.ru'}: SEOProps) => {
+export const SEO = (
+    {
+        title,
+        description,
+        keywords,
+        image = 'https://backstagegroup.ru/images/default_poster.png',
+        url = 'https://backstagegroup.ru'
+    }: SEOProps) => {
     return (
         <Helmet>
             {/* Основные метатеги */}
