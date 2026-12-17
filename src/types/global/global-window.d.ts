@@ -9,6 +9,7 @@ declare global {
         ksr?: {
             summon: (options?: string | { width?: number; height?: number }) => boolean;
         };
+        qTickets?: { init: () => void };
         // Google Analytics properties
         dataLayer: any[];
         gtag: (...args: any[]) => void;

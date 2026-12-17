@@ -77,7 +77,7 @@ const Text = ({children, variant, className}:TextProps) => {
     };
 
     return (
-        <p className={`${variantStyleMap[variant]} ${className}`}>
+        <p className={`${variantStyleMap[variant]} ${className ?? ''}`}>
             {children}
         </p>
     );

@@ -89,3 +89,23 @@ label {
 legend {
   display: block;
 }
+
+
+/* Qtickets сломали нам стили поэтому */
+a.qtickets-button {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  height: auto !important;
+  width: var(--qt-w, fit-content) !important;
+  min-width: 0 !important;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  display: inline-block !important;
+  float: none !important;
+  text-align: inherit !important;
+}

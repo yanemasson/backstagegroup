@@ -47,7 +47,7 @@ const EventCardSlide = ({event, activeIndex, progress, handleBarClick}: EventCar
 
                     <div className='flex flex-col xl:flex-row-reverse self-center xl:self-end items-end w-full gap-4 xl:gap-[37px]'>
                         <TicketButtonWrapper
-                            className='w-full xl:w-40 self-end'
+                            className='w-full xl:w-40 self-end [--qt-w:100%] xl:[--qt-w:10rem]'
                             eventId={event.eventId}
                             orgId={event.orgId}
                             operator={event.operator}
